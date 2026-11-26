@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense &amp; Budget Visualizer</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- Chart.js via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  </head>
+
+  <body>
+    <!-- ═══════════════════════════════════════
+         HEADER
+    ═══════════════════════════════════════ -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="header-title">
+          <span class="header-icon">💰</span>
+          <h1>Expense &amp; Budget Visualizer</h1>
+        </div>
+        <!-- Dark / Light mode toggle (FR-7) -->
+        <button
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Toggle dark/light mode"
+          title="Toggle dark/light mode"
+        >
+          <span class="toggle-icon" aria-hidden="true">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="app-main">
+
+      <!-- ═══════════════════════════════════════
+           BALANCE CARD (FR-3)
+      ═══════════════════════════════════════ -->
+      <section class="balance-card" aria-label="Total balance">
+        <p class="balance-label">Total Spent</p>
+        <p class="balance-amount" id="balance-amount">$0.00</p>
+      </section>
+
+      <!-- ═══════════════════════════════════════
+           TWO-COLUMN ZONE: Form + Chart
+      ═══════════════════════════════════════ -->
+      <div class="two-col">
+
+        <!-- INPUT FORM (FR-1) -->
+        <section class="card form-card" aria-label="Add transaction">
+          <h2 class="card-title">Add Transaction</h2>
+
+          <form id="transaction-form" novalidate>
+
+            <div class="form-group">
+              <label for="item-name">Item Name</label>
+              <input
+                type="text"
+                id="item-name"
+                name="item-name"
+                placeholder="e.g. Coffee"
+                autocomplete="off"
+                maxlength="80"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="amount">Amount ($)</label>
+              <input
+                type="number"
+                id="amount"
+                name="amount"
+                placeholder="0.00"
+                min="0.01"
+                step="0.01"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="category">Category</label>
+              <select id="category" name="category">
+                <!-- Populated by JS -->
+              </select>
+            </div>
+
+            <!-- Inline validation error -->
+            <p class="form-error" id="form-error" role="alert" aria-live="polite"></p>
+
+            <button type="submit" class="btn btn-primary">Add Transaction</button>
+          </form>
+
+          <!-- Custom category input (FR-5) -->
+          <div class="custom-category">
+            <h3 class="custom-category-title">Add Custom Category</h3>
+            <div class="custom-category-row">
+              <input
+                type="text"
+                id="new-category"
+                placeholder="e.g. Health"
+                maxlength="40"
+                autocomplete="off"
+              />
+              <button id="add-category-btn" class="btn btn-secondary">Add</button>
+            </div>
+            <p class="form-error" id="category-error" role="alert" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <!-- PIE CHART (FR-4) -->
+        <section class="card chart-card" aria-label="Spending by category">
+          <h2 class="card-title">Spending by Category</h2>
+          <div class="chart-wrapper">
+            <canvas id="spending-chart" aria-label="Pie chart of spending by category" role="img"></canvas>
+            <p class="chart-empty" id="chart-empty">No transactions yet.</p>
+          </div>
+        </section>
+
+      </div><!-- /.two-col -->
+
+      <!-- ═══════════════════════════════════════
+           TRANSACTION LIST (FR-2)
+      ═══════════════════════════════════════ -->
+      <section class="card list-card" aria-label="Transaction history">
+        <div class="list-header">
+          <h2 class="card-title">Transaction History</h2>
+
+          <!-- Sort control (FR-6) -->
+          <div class="sort-control">
+            <label for="sort-select">Sort by</label>
+            <select id="sort-select">
+              <option value="default">Default</option>
+              <option value="amount-asc">Amount ↑</option>
+              <option value="amount-desc">Amount ↓</option>
+              <option value="category">Category A–Z</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Transaction rows injected here by JS -->
+        <ul class="transaction-list" id="transaction-list" aria-label="List of transactions">
+          <!-- Empty state shown via JS -->
+        </ul>
+      </section>
+
+    </main>
+
+    <footer class="app-footer">
+      <p>Data stored locally in your browser. Nothing is sent to any server.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
